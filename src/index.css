@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+/* Estilos personalizados */
+.brutal-shadow {
+  box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1);
+}
+
+.brutal-shadow-sm {
+  box-shadow: 3px 3px 0px 0px rgba(0, 0, 0, 1);
+}
+
+.brutal-border {
+  border: 3px solid black;
+}
+
+.active-day {
+  background-color: #ff90e8;
+  color: black;
+}
+
+body {
+  font-family: "Public Sans", sans-serif;
+}
