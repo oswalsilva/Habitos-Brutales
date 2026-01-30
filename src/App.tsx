@@ -40,6 +40,30 @@ const App: React.FC = () => {
       }),
     );
   };
+  const getStats = () => {
+    if (habits.length === 0) return { saint: "N/A", sinner: "N/A" };
+
+    // 1. Buscamos el hábito con MÁS días completados
+    const saintHabit = [...habits].sort(
+      (a, b) => b.completedDays.length - a.completedDays.length,
+    )[0];
+
+    // 2. Buscamos el hábito con MENOS días completados
+    const sinnerHabit = [...habits].sort(
+      (a, b) => a.completedDays.length - b.completedDays.length,
+    )[0];
+
+    return {
+      saint:
+        saintHabit.completedDays.length > 0 ? saintHabit.name : "Ninguno aún",
+      sinner:
+        sinnerHabit.completedDays.length < 7
+          ? sinnerHabit.name
+          : "¡Todos limpios!",
+    };
+  };
+
+  const stats = getStats();
 
   const handleDeleteHabit = (habitId: string) => {
     setHabits((prev) => prev.filter((h) => h.id !== habitId));
@@ -73,8 +97,55 @@ const App: React.FC = () => {
           Brutales
         </h1>
 
-        {/* Nuevo Botón de Gestión Semanal */}
-        <div className="mt-4 flex justify-center">
+        {/* 1. LÓGICA DE BARRA GLOBAL (Derivada arriba de este return) */}
+        {habits.length > 0 && (
+          <div className="mt-8 mb-4 text-left">
+            <div className="flex justify-between items-end mb-2">
+              <span className="text-xs font-black uppercase italic tracking-widest">
+                Disciplina Global
+              </span>
+              <span className="text-2xl font-black">
+                {Math.round(
+                  (habits.reduce((acc, h) => acc + h.completedDays.length, 0) /
+                    (habits.length * 7)) *
+                    100,
+                )}
+                %
+              </span>
+            </div>
+            <div className="w-full h-6 bg-white brutal-border overflow-hidden">
+              <div
+                className="h-full bg-[#00ff41] transition-all duration-700 ease-out border-r-2 border-black"
+                style={{
+                  width: `${(habits.reduce((acc, h) => acc + h.completedDays.length, 0) / (habits.length * 7)) * 100}%`,
+                }}
+              />
+            </div>
+          </div>
+        )}
+
+        {/* 2. TARJETAS PECADOR VS SANTO */}
+        <div className="grid grid-cols-2 gap-4 mt-6">
+          <div className="bg-yellow-300 brutal-border brutal-shadow-sm p-3 transform -rotate-2">
+            <span className="block text-[10px] font-black uppercase mb-1">
+              😇 EL SANTO
+            </span>
+            <p className="text-sm font-black uppercase truncate">
+              {stats.saint}
+            </p>
+          </div>
+
+          <div className="bg-red-500 brutal-border brutal-shadow-sm p-3 transform rotate-2 text-white">
+            <span className="block text-[10px] font-black uppercase mb-1">
+              🔥 EL PECADOR
+            </span>
+            <p className="text-sm font-black uppercase truncate">
+              {stats.sinner}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-8 flex justify-center">
           <button
             onClick={handleResetWeek}
             className="bg-white brutal-border brutal-shadow px-4 py-2 text-sm font-black uppercase hover:bg-black hover:text-white transition-all active:translate-y-1 active:shadow-none"
